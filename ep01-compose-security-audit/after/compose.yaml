@@ -1,0 +1,65 @@
+services:
+  web:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    user: "101:101"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    secrets:
+      - db_password
+    networks:
+      - frontend
+      - backend
+    mem_limit: 256m
+    pids_limit: 100
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    user: "70:70"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    environment:
+      - POSTGRES_USER=appuser
+      - POSTGRES_PASSWORD_FILE=/run/secrets/db_password
+      - POSTGRES_DB=appdb
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+    mem_limit: 512m
+    pids_limit: 150
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
+
+volumes:
+  pgdata:
