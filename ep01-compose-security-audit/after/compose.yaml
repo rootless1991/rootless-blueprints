@@ -4,6 +4,7 @@ services:
     user: "101:101"
     read_only: true
     tmpfs:
+      - /tmp
       - /var/cache/nginx
       - /var/run
     security_opt:
@@ -31,12 +32,6 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    cap_add:
-      - CHOWN
-      - DAC_OVERRIDE
-      - FOWNER
-      - SETGID
-      - SETUID
     environment:
       - POSTGRES_USER=appuser
       - POSTGRES_PASSWORD_FILE=/run/secrets/db_password
