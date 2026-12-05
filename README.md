@@ -1,13 +1,18 @@
-# Rootless Blueprints
+# Rootless Blueprints: Docker Security
 
-> **Containers without the training wheels.**  
-> Production-grade Docker Compose blueprints, Day-2 security hardening, self-hosted stacks, and local AI architectures from the **[Rootless YouTube Channel](https://youtube.com/@RootlessTech)**.
+This repository contains the hardened Docker Compose configurations discussed in our security audit.
 
-## 📂 Episode Index
+## Vulnerabilities vs Fixes
 
-| Episode | Video Title | Blueprint Folder |
-| :--- | :--- | :--- |
-| **EP 01** | I Audited My 20 Docker Containers—And Found 5 Critical Security Holes | [`./ep01-compose-security-audit`](./ep01-compose-security-audit) |
+| Flaw | Hardened Fix |
+| :--- | :--- |
+| Running as Root | Use Unprivileged User (101:101) |
+| Env Secret Leak | Use Docker Secrets Mounts |
+| Kernel Caps | `cap_drop: ALL` |
+| Mutable FS | `read_only: true` + `tmpfs` |
+| No Limits | `mem_limit` + `pids_limit` |
 
-## ⚠️ Usage Note
-Every episode folder includes a **`before/`** directory (illustrating common anti-patterns and insecure defaults) and an **`after/`** directory (the hardened, production-ready configuration). Never deploy `before/` stacks to a public-facing host.
+## Quickstart
+
+1. Run vulnerable setup: `docker compose -f before/compose.yaml up -d`
+2. Run hardened setup: `docker compose -f after/compose.yaml up -d`
