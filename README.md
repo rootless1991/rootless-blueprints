@@ -1,18 +1,24 @@
-# Rootless Blueprints: Docker Security
+# Rootless Blueprints
 
-This repository contains the hardened Docker Compose configurations discussed in our security audit.
+Production-hardened Docker, Linux, and DevOps configurations from the **Rootless** YouTube channel. Every blueprint includes a `before/` (vulnerable default) and `after/` (hardened production) stack you can verify locally.
 
-## Vulnerabilities vs Fixes
+## Episodes (Long-Form)
 
-| Flaw | Hardened Fix |
-| :--- | :--- |
-| Running as Root | Use Unprivileged User (101:101) |
-| Env Secret Leak | Use Docker Secrets Mounts |
-| Kernel Caps | `cap_drop: ALL` |
-| Mutable FS | `read_only: true` + `tmpfs` |
-| No Limits | `mem_limit` + `pids_limit` |
+| Episode | Topic | Blueprint |
+| :--- | :--- | :--- |
+| **EP 01** | 5 Docker Compose Security Flaws & Production Fixes | [`ep01-compose-security-audit/`](./ep01-compose-security-audit/) |
 
-## Quickstart
+## YouTube Shorts
 
-1. Run vulnerable setup: `docker compose -f before/compose.yaml up -d`
-2. Run hardened setup: `docker compose -f after/compose.yaml up -d`
+| Short | Topic | Blueprint |
+| :--- | :--- | :--- |
+| **Short #1** | Stop Putting Passwords in `.env` (Use `/run/secrets`) | [`shorts/01-env-secrets/`](./shorts/01-env-secrets/) · Full stack in [EP 01](./ep01-compose-security-audit/) |
+
+## Quickstart (EP 01)
+
+```bash
+cd ep01-compose-security-audit
+cp after/secrets/db_password.example.txt after/secrets/db_password.txt
+docker compose -f before/compose.yaml up -d
+docker compose -f after/compose.yaml up -d
+```

@@ -33,7 +33,7 @@ curl -s http://localhost:8080
    docker stats --no-stream
    ```
 
-Clean up the `before/` stack before starting `after/` (both bind port `8080`):
+Clean up the `before/` stack when finished (optional — `after/` runs on port `8081` so both stacks can run side by side):
 
 ```bash
 rm -f before/html/pwned.txt
@@ -47,7 +47,7 @@ Create the local secret file and launch the hardened stack:
 ```bash
 cp after/secrets/db_password.example.txt after/secrets/db_password.txt
 docker compose -f after/compose.yaml up -d
-curl -s http://localhost:8080
+curl -s http://localhost:8081
 ```
 
 1. **Confirm non-root execution (UID 101 / UID 70):**
