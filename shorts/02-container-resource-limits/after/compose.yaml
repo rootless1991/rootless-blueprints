@@ -1,0 +1,8 @@
+services:
+  worker:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    mem_limit: 256m
+    cpus: "0.50"
+    pids_limit: 100
+    restart: unless-stopped
