@@ -7,6 +7,7 @@ Production-hardened, side-by-side **Before vs. After** Docker Compose & containe
 | Episode | Topic | Blueprint |
 | --- | --- | --- |
 | **EP 01** | I Audited 20 Production Docker Setups (5 Fatal Security Flaws) | [`episodes/01-docker-compose-security-audit`](./episodes/01-docker-compose-security-audit) |
+| **EP 02** | Why Your Docker Compose Database Shouldn't Have Internet Access | [`episodes/02-database-internet-isolation`](./episodes/02-database-internet-isolation) |
 
 ## Shorts (45-Second Fixes)
 
@@ -14,17 +15,30 @@ Production-hardened, side-by-side **Before vs. After** Docker Compose & containe
 | --- | --- | --- |
 | **Short #1** | Stop Putting Passwords in `.env` (Your Secrets Are Exposed) | [`shorts/01-stop-putting-passwords-in-env`](./shorts/01-stop-putting-passwords-in-env) |
 | **Short #2** | One Runaway Container Can Crash Your Entire Server (3-Line Fix) | [`shorts/02-container-resource-limits`](./shorts/02-container-resource-limits) |
+| **Short #3** | Can Your Postgres Container Reach the Internet? Check This Now | [`shorts/03-postgres-internet-egress`](./shorts/03-postgres-internet-egress) |
 
-## Quick Usage
+## Local Usage
 
-Every episode and short folder includes runnable `before/compose.yaml` and `after/compose.yaml` stacks so you can reproduce each risk and verify the hardened fix locally:
+1. `cd` into the episode or short directory you want to test:
+
+```bash
+cd episodes/02-database-internet-isolation
+```
+
+2. If the blueprint uses Docker secrets, copy the example secret file first:
+
+```bash
+cp after/secrets/db_password.example.txt after/secrets/db_password.txt
+```
+
+3. Start both `before` and `after` stacks:
 
 ```bash
 docker compose -f before/compose.yaml up -d --remove-orphans
 docker compose -f after/compose.yaml up -d --remove-orphans
 ```
 
-Tear down stacks before switching to another blueprint:
+4. Tear down both stacks before switching to another blueprint:
 
 ```bash
 docker compose -f before/compose.yaml down -v --remove-orphans
