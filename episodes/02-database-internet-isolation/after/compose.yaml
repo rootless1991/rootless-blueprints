@@ -1,0 +1,52 @@
+services:
+  api:
+    image: ghcr.io/rootless/api:1.4
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - edge_public
+      - db_isolated
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    user: "70:70"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - POSTGRES_USER=appuser
+      - POSTGRES_PASSWORD_FILE=/run/secrets/db_password
+      - POSTGRES_DB=appdb
+    secrets:
+      - db_password
+    networks:
+      - db_isolated
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser -d appdb"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+
+networks:
+  edge_public:
+    driver: bridge
+  db_isolated:
+    driver: bridge
+    internal: true
+
+volumes:
+  pgdata:
