@@ -1,12 +1,15 @@
 services:
   api:
-    image: ghcr.io/rootless/api:1.4
-    user: "10001:10001"
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    user: "101:101"
     read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
     cap_drop:
       - ALL
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8080"
     networks:
       - edge_public
       - db_isolated
