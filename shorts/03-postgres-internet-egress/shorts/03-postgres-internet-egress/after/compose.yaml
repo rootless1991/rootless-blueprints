@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_PASSWORD=devpass
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+    internal: true

@@ -1,0 +1,8 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_PASSWORD=devpass
+
+# Test outbound egress right now:
+# 2 packets transmitted, 2 received!
