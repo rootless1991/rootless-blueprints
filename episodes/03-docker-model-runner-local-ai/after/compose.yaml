@@ -1,0 +1,27 @@
+services:
+  app:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    user: "101:101"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:3000:8080"
+    models:
+      llm:
+        endpoint_var: LLM_BASE_URL
+        model_var: LLM_MODEL_NAME
+    networks:
+      - ai_edge
+
+models:
+  llm:
+    model: ai/llama3.2:3B-Q4_K_M
+    context_size: 8192
+
+networks:
+  ai_edge:
+    driver: bridge

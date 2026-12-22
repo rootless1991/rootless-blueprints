@@ -1,0 +1,7 @@
+services:
+  db:
+    image: postgres:16.8-alpine
+    environment:
+      - POSTGRES_PASSWORD=devpass
+  web:
+    image: nginxinc/nginx-unprivileged:1.27-alpine

@@ -1,0 +1,12 @@
+services:
+  client:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    models:
+      llm:
+        endpoint_var: LLM_BASE_URL
+        model_var: LLM_MODEL_NAME
+
+models:
+  llm:
+    model: ai/llama3.2

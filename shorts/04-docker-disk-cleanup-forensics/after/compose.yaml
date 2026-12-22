@@ -1,0 +1,8 @@
+services:
+  api:
+    image: nginx:alpine
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
